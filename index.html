@@ -1,0 +1,695 @@
+!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Para Ti, Mi Chiquita 🩵∞</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+::-webkit-scrollbar { display: none; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a2e; overflow-x: hidden; }
+::selection { background: rgba(103,232,249,0.3); color: white; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes float-up {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  0% { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse-glow {
+  0%, 100% { text-shadow: 0 0 20px rgba(103,232,249,0.5); }
+  50% { text-shadow: 0 0 40px rgba(103,232,249,0.8), 0 0 60px rgba(103,232,249,0.3); }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.15); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.1); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+@keyframes envelope-open {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1) translateY(-20px); opacity: 0.8; }
+  100% { transform: scale(1.2) translateY(-60px); opacity: 0; }
+}
+@keyframes slide-up-enter {
+  0% { opacity: 0; transform: translateY(100%); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes typing-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+@keyframes burst-anim {
+  0% { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes candy-bounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(-3deg); }
+  75% { transform: translateY(-3px) rotate(3deg); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ===== SCREENS ===== */
+#envelope-screen {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(to bottom, #0a0a2e, #1a1a4e, #0a0a2e); padding: 24px; position: relative; overflow: hidden;
+}
+#letter-screen {
+  display: none; min-height: 100vh;
+  background: linear-gradient(to bottom, #0a0a2e, #121240, #0a0a2e);
+  position: relative; overflow-x: hidden;
+}
+
+/* ===== STARS ===== */
+.star {
+  position: absolute; border-radius: 50%; background: white;
+  animation: twinkle ease-in-out infinite;
+}
+
+/* ===== FLOATING HEARTS ===== */
+.floating-emoji {
+  position: fixed; bottom: -40px; animation: float-up linear infinite; pointer-events: none; z-index: 0; opacity: 0.6;
+}
+
+/* ===== ENVELOPE ===== */
+.envelope-wrapper { position: relative; z-index: 10; text-align: center; }
+.envelope-emojis { color: #67e8f9; font-size: 18px; margin-bottom: 8px; animation: pulse-glow 2s ease-in-out infinite; }
+.envelope-title { font-family: Georgia, serif; font-size: 28px; color: white; margin-bottom: 8px; font-weight: bold; }
+.envelope-subtitle { color: #a5f3fc; font-size: 14px; font-style: italic; margin-bottom: 32px; }
+.envelope {
+  width: 260px; height: 180px; margin: 0 auto; cursor: pointer;
+  background: linear-gradient(to bottom, #f8e8d0, #e8d0b0);
+  border-radius: 12px; position: relative; overflow: hidden;
+  box-shadow: 0 25px 50px rgba(34,211,238,0.15); transition: transform 0.3s;
+}
+.envelope:active { transform: scale(0.95); }
+.envelope-flap {
+  position: absolute; top: 0; left: 0; right: 0;
+  width: 0; height: 0; margin: 0 auto;
+  border-left: 130px solid transparent; border-right: 130px solid transparent; border-top: 70px solid #dcc0a0;
+}
+.envelope-seal {
+  position: absolute; top: 30px; left: 50%; transform: translateX(-50%);
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(to bottom, #22d3ee, #0891b2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; box-shadow: 0 4px 15px rgba(34,211,238,0.4); z-index: 10;
+  animation: heartbeat 2s ease-in-out infinite;
+}
+.envelope-inner {
+  position: absolute; top: 60px; left: 24px; right: 24px; bottom: 16px;
+  background: white; border-radius: 4px; display: flex; align-items: center; justify-content: center;
+}
+.envelope-inner p { color: #9ca3af; font-size: 12px; font-style: italic; }
+.envelope-bottom {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  border-left: 130px solid transparent; border-right: 130px solid transparent; border-bottom: 60px solid #edd8c0;
+}
+.envelope-hint { color: #67e8f9; margin-top: 32px; font-size: 14px; animation: bounce 1.5s infinite; }
+.envelope-opening { animation: envelope-open 1.2s ease-in forwards; }
+
+/* ===== LETTER CONTENT ===== */
+.letter-content {
+  max-width: 420px; margin: 0 auto; padding-bottom: 50px; position: relative; z-index: 10;
+  animation: slide-up-enter 0.8s ease-out;
+}
+
+/* ===== HEADER ===== */
+.header { text-align: center; padding: 32px 16px 16px; animation: fade-in 0.8s ease-out; }
+.header-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50px; padding: 8px 20px; margin-bottom: 16px;
+  backdrop-filter: blur(8px);
+}
+.header-badge span:first-child, .header-badge span:last-child { font-size: 18px; }
+.header-badge .badge-text { color: white; font-size: 14px; font-weight: 500; }
+.header h1 { font-family: Georgia, serif; font-size: 28px; color: white; margin-bottom: 4px; font-weight: bold; }
+.header .subtitle { color: rgba(165,243,252,0.8); font-size: 14px; font-style: italic; }
+
+/* ===== DIVIDER ===== */
+.divider { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 0; }
+.divider-line-left { height: 1px; width: 64px; background: linear-gradient(to right, transparent, rgba(34,211,238,0.5)); }
+.divider-line-right { height: 1px; width: 64px; background: linear-gradient(to left, transparent, rgba(34,211,238,0.5)); }
+.divider span { color: #22d3ee; font-size: 14px; }
+
+/* ===== MAIN LETTER ===== */
+.letter-section { padding: 32px 20px; }
+.section-title { font-family: Georgia, serif; font-size: 22px; color: white; text-align: center; margin-bottom: 24px; font-weight: bold; }
+.paper {
+  background: linear-gradient(to bottom, #fff9f0, #fff4e6);
+  border-radius: 16px; padding: 24px; position: relative; overflow: hidden;
+  box-shadow: 0 25px 50px rgba(34,211,238,0.08);
+}
+.paper-line { position: absolute; left: 0; right: 0; border-bottom: 1px solid rgba(191,219,254,0.3); }
+.paper-margin { position: absolute; left: 40px; top: 0; bottom: 0; width: 1px; background: rgba(252,165,165,0.3); }
+.paper-content { position: relative; z-index: 1; padding-left: 16px; }
+.letter-line {
+  font-family: Georgia, serif; font-size: 14px; color: #2a2a4a;
+  line-height: 28px; opacity: 0; transform: translateY(16px);
+  transition: opacity 0.7s, transform 0.7s;
+}
+.letter-line.visible { opacity: 1; transform: translateY(0); }
+.letter-line.empty { height: 16px; }
+.typing-indicator { display: flex; justify-content: center; gap: 6px; margin-top: 16px; }
+.typing-dot {
+  width: 8px; height: 8px; background: #22d3ee; border-radius: 50%;
+  animation: typing-dot 1.4s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+/* ===== TIMELINE ===== */
+.timeline { position: relative; padding-left: 56px; }
+.timeline-line {
+  position: absolute; left: 24px; top: 0; bottom: 0; width: 2px;
+  background: linear-gradient(to bottom, #22d3ee, #67e8f9, transparent);
+}
+.timeline-item { position: relative; padding-bottom: 32px; opacity: 0; animation: fade-in-up 0.8s ease-out forwards; }
+.timeline-dot {
+  position: absolute; left: -38px; top: 4px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #22d3ee; border: 2px solid white;
+  box-shadow: 0 0 15px rgba(34,211,238,0.5); z-index: 5;
+}
+.timeline-card {
+  background: rgba(255,255,255,0.1); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.2); border-radius: 16px; padding: 16px;
+}
+.timeline-date { color: #67e8f9; font-size: 12px; font-weight: 600; }
+.timeline-title { color: white; font-weight: bold; margin-top: 4px; }
+.timeline-desc { color: rgba(207,250,254,0.8); font-size: 14px; margin-top: 4px; }
+
+/* ===== CHEMISTRY ===== */
+.formula-card {
+  cursor: pointer; margin-bottom: 16px; transition: all 0.5s;
+  background: rgba(255,255,255,0.08); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.2); border-radius: 16px; padding: 20px;
+}
+.formula-card.revealed {
+  background: rgba(8,145,178,0.2);
+  border-color: rgba(34,211,238,0.5);
+}
+.formula-header { display: flex; align-items: center; gap: 12px; }
+.formula-icon { font-size: 24px; }
+.formula-text { color: #67e8f9; font-family: monospace; font-weight: bold; font-size: 17px; }
+.formula-explanation {
+  color: rgba(207,250,254,0.9); font-size: 14px; line-height: 1.6;
+  max-height: 0; overflow: hidden; opacity: 0; transition: all 0.5s; margin-top: 0;
+}
+.formula-card.revealed .formula-explanation { max-height: 160px; opacity: 1; margin-top: 12px; }
+.formula-hint { color: rgba(34,211,238,0.5); font-size: 12px; margin-top: 8px; animation: pulse-glow 2s infinite; }
+
+/* ===== SWEET PROMISES ===== */
+.candies-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.candy-wrapper { cursor: pointer; transition: transform 0.3s; }
+.candy-wrapper:active { transform: scale(0.95); }
+.candy-front {
+  border-radius: 16px; padding: 16px; height: 112px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2); transition: transform 0.3s;
+}
+.candy-front:hover { transform: rotate(3deg); }
+.candy-emoji { font-size: 36px; margin-bottom: 4px; animation: candy-bounce 2s ease-in-out infinite; }
+.candy-label { color: rgba(255,255,255,0.8); font-size: 11px; }
+.candy-back {
+  background: rgba(255,255,255,0.1); backdrop-filter: blur(8px);
+  border: 1px solid rgba(34,211,238,0.3); border-radius: 16px;
+  padding: 16px; height: 112px; display: flex; align-items: center; justify-content: center;
+  animation: fade-in 0.5s ease-out;
+}
+.candy-promise { color: white; font-size: 12px; text-align: center; line-height: 1.5; font-weight: 500; }
+
+/* Candy colors */
+.candy-1 { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+.candy-2 { background: linear-gradient(135deg, #a855f7, #7c3aed); }
+.candy-3 { background: linear-gradient(135deg, #d97706, #ca8a04); }
+.candy-4 { background: linear-gradient(135deg, #f472b6, #d946ef); }
+.candy-5 { background: linear-gradient(135deg, #f97316, #f59e0b); }
+.candy-6 { background: linear-gradient(135deg, #ca8a04, #b45309); }
+.candy-7 { background: linear-gradient(135deg, #4ade80, #10b981); }
+.candy-8 { background: linear-gradient(135deg, #22d3ee, #3b82f6); }
+
+/* ===== FINAL SECTION ===== */
+.final-section { padding: 32px 16px; text-align: center; }
+.final-title { font-family: Georgia, serif; font-size: 22px; color: white; margin-bottom: 16px; font-weight: bold; }
+.final-subtitle { color: rgba(165,243,252,0.8); font-size: 14px; font-style: italic; margin-bottom: 24px; }
+.heart-button {
+  display: inline-block; font-size: 70px; cursor: pointer; transition: transform 0.15s;
+  user-select: none; position: relative; filter: drop-shadow(0 0 20px rgba(34,211,238,0.4));
+  animation: heartbeat 2s ease-in-out infinite;
+}
+.heart-button:active { transform: scale(1.3) !important; animation: none; }
+.heart-counter { color: #67e8f9; font-weight: bold; font-size: 20px; margin-top: 16px; }
+.heart-message { color: rgba(165,243,252,0.7); font-size: 14px; margin-top: 8px; min-height: 40px; }
+.final-quote {
+  margin-top: 24px; background: rgba(255,255,255,0.05); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 16px;
+}
+.final-quote .emojis { font-size: 22px; margin-bottom: 8px; }
+.final-quote .emojis span { margin: 0 4px; }
+.final-quote p { color: #cffafe; font-size: 14px; font-style: italic; line-height: 1.6; }
+.final-name { font-family: Georgia, serif; font-size: 18px; color: white; font-weight: bold; margin-top: 32px; }
+.final-desc { color: #a5f3fc; font-size: 14px; margin-top: 12px; }
+.final-date { color: #67e8f9; font-size: 12px; margin-top: 8px; }
+.final-footer { color: rgba(255,255,255,0.4); font-size: 12px; margin-top: 24px; }
+.final-hearts { color: #22d3ee; font-size: 24px; margin-top: 8px; }
+
+/* Burst emoji */
+.burst-emoji {
+  position: absolute; font-size: 18px; pointer-events: none;
+  animation: burst-anim 0.7s ease-out forwards;
+}
+
+/* Section hint */
+.section-hint { text-align: center; color: rgba(165,243,252,0.6); font-size: 13px; font-style: italic; margin-bottom: 24px; }
+</style>
+</head>
+<body>
+
+<!-- ========== ENVELOPE SCREEN ========== -->
+<div id="envelope-screen">
+  <div id="stars-container"></div>
+  <div class="envelope-wrapper">
+    <p class="envelope-emojis">🩵 ∞ 🩵</p>
+    <h1 class="envelope-title">Para ti, Yorleidys</h1>
+    <p class="envelope-subtitle">Mi chiquita hermosa</p>
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+      <div class="envelope-flap"></div>
+      <div class="envelope-seal">🩵</div>
+      <div class="envelope-inner"><p>Toca para abrir...</p></div>
+      <div class="envelope-bottom"></div>
+    </div>
+    <p class="envelope-hint" id="envelope-hint">✉️ Toca el sobre para leer mi carta</p>
+  </div>
+</div>
+
+<!-- ========== LETTER SCREEN ========== -->
+<div id="letter-screen">
+  <!-- Floating emojis container -->
+  <div id="floating-container"></div>
+
+  <div class="letter-content">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-badge">
+        <span>🩵</span>
+        <span class="badge-text">Para mi chiquita</span>
+        <span>∞</span>
+      </div>
+      <h1>Yorleidys Parra</h1>
+      <p class="subtitle">El amor de mi vida 🩵</p>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line-left"></div>
+      <span>🩵 ∞ 🩵</span>
+      <div class="divider-line-right"></div>
+    </div>
+
+    <!-- MAIN LETTER -->
+    <div class="letter-section">
+      <h2 class="section-title">Mi Carta Para Ti 💌</h2>
+      <div class="paper" id="paper">
+        <div class="paper-margin"></div>
+        <div class="paper-content" id="paper-content"></div>
+        <div class="typing-indicator" id="typing-indicator">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line-left"></div>
+      <span>✨</span>
+      <div class="divider-line-right"></div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="letter-section">
+      <h2 class="section-title">Nuestra Historia 🩵</h2>
+      <div class="timeline" id="timeline"></div>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line-left"></div>
+      <span>🧬</span>
+      <div class="divider-line-right"></div>
+    </div>
+
+    <!-- CHEMISTRY -->
+    <div class="letter-section">
+      <h2 class="section-title">Nuestra Química 🧬</h2>
+      <p class="section-hint">Toca cada fórmula para descubrir el mensaje</p>
+      <div id="chemistry-container"></div>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line-left"></div>
+      <span>🍬</span>
+      <div class="divider-line-right"></div>
+    </div>
+
+    <!-- SWEET PROMISES -->
+    <div class="letter-section">
+      <h2 class="section-title">Golosinas de Promesas 🍬</h2>
+      <p class="section-hint">Sé que amas las golosinas... toca cada una para desenvolver mi promesa 🩵</p>
+      <div class="candies-grid" id="candies-grid"></div>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line-left"></div>
+      <span>🩵</span>
+      <div class="divider-line-right"></div>
+    </div>
+
+    <!-- FINAL SECTION -->
+    <div class="final-section">
+      <h2 class="final-title">¿Me perdonas, mi chiquita? 🩵</h2>
+      <p class="final-subtitle">Toca el corazón tantas veces como quieras...<br>cada toque representa un "te amo"</p>
+
+      <div class="heart-button" id="heart-button" onclick="heartClick(event)">🩵</div>
+
+      <p class="heart-counter" id="heart-counter">0 TE AMOS 🩵</p>
+      <p class="heart-message" id="heart-message">¡Toca el corazón y mira cuánto te amo!</p>
+
+      <div class="final-quote">
+        <div class="emojis"><span>🩵</span><span style="color:white;font-weight:bold;font-size:18px">∞</span><span>🩵</span></div>
+        <p>"De todas las reacciones químicas que existen,<br>
+        la más poderosa es la que provocas en mi corazón<br>
+        cada vez que te veo, mi futura bioanalista hermosa."</p>
+      </div>
+
+      <p class="final-name">Yorleidys Parra 🩵</p>
+      <p class="final-desc">Eres mi chiquita, el amor de mi vida,<br>mi esposa... mi todo.</p>
+      <p class="final-date">7 de Abril, 2024 — Para siempre ∞</p>
+      <p class="final-footer">Hecho con todo mi amor y arrepentimiento 💌</p>
+      <p class="final-hearts">🩵∞🩵</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== STARS =====
+(function createStars() {
+  var container = document.getElementById('stars-container');
+  for (var i = 0; i < 60; i++) {
+    var star = document.createElement('div');
+    star.className = 'star';
+    var size = 1 + Math.random() * 3;
+    star.style.width = size + 'px';
+    star.style.height = size + 'px';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 3 + 's';
+    star.style.animationDuration = (1 + Math.random() * 3) + 's';
+    container.appendChild(star);
+  }
+})();
+
+// ===== FLOATING EMOJIS =====
+function createFloatingEmojis() {
+  var container = document.getElementById('floating-container');
+  var emojis = ['🩵', '∞', '💎', '🩵', '✨', '🩵', '∞'];
+  for (var i = 0; i < 20; i++) {
+    var span = document.createElement('span');
+    span.className = 'floating-emoji';
+    span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    span.style.left = Math.random() * 100 + '%';
+    span.style.fontSize = (14 + Math.random() * 20) + 'px';
+    span.style.animationDelay = Math.random() * 8 + 's';
+    span.style.animationDuration = (6 + Math.random() * 8) + 's';
+    container.appendChild(span);
+  }
+}
+
+// ===== ENVELOPE =====
+function openEnvelope() {
+  var envelope = document.getElementById('envelope');
+  var hint = document.getElementById('envelope-hint');
+  envelope.classList.add('envelope-opening');
+  hint.style.opacity = '0';
+  setTimeout(function() {
+    document.getElementById('envelope-screen').style.display = 'none';
+    document.getElementById('letter-screen').style.display = 'block';
+    createFloatingEmojis();
+    startLetterAnimation();
+    buildTimeline();
+    buildChemistry();
+    buildCandies();
+  }, 1200);
+}
+
+// ===== LETTER LINES =====
+var letterLines = [
+  'Mi chiquita hermosa, el amor de mi vida...',
+  '',
+  'Sé que mis celos te hicieron daño, y no hay excusa para eso.',
+  'Tú no merecías esas dudas, esas preguntas, esa desconfianza.',
+  'Tú merecías paz, seguridad y un amor que te hiciera libre.',
+  '',
+  'Los celos nacieron del miedo de perderte,',
+  'porque eres lo más bonito que me ha pasado.',
+  'Pero entendí que si sigo así, te voy a perder de verdad.',
+  '',
+  'Esposa mía, mi chiquita 🩵',
+  'Desde el 7 de abril del 2024, cada día contigo',
+  'ha sido el mejor regalo de mi vida.',
+  'No quiero que eso termine por mis errores.',
+  '',
+  'Quiero ser mejor. Por ti, por nosotros.',
+  'Quiero que cuando pienses en mí,',
+  'sientas tranquilidad, no angustia.',
+  'Quiero que sonrías al ver mi nombre,',
+  'no que suspires de cansancio.',
+  '',
+  'Te amo infinitamente 🩵∞',
+  'Perdóname, mi vida.',
+];
+
+function startLetterAnimation() {
+  var paperContent = document.getElementById('paper-content');
+  var paper = document.getElementById('paper');
+  var indicator = document.getElementById('typing-indicator');
+
+  // Create paper lines
+  for (var i = 0; i < 25; i++) {
+    var line = document.createElement('div');
+    line.className = 'paper-line';
+    line.style.top = (40 + i * 28) + 'px';
+    paper.appendChild(line);
+  }
+
+  // Create letter line elements
+  letterLines.forEach(function(text) {
+    var p = document.createElement('p');
+    p.className = 'letter-line' + (text === '' ? ' empty' : '');
+    p.textContent = text;
+    paperContent.appendChild(p);
+  });
+
+  var lineElements = paperContent.querySelectorAll('.letter-line');
+  var currentLine = 0;
+
+  function showNextLine() {
+    if (currentLine < lineElements.length) {
+      lineElements[currentLine].classList.add('visible');
+      currentLine++;
+      setTimeout(showNextLine, 350);
+    } else {
+      indicator.style.display = 'none';
+    }
+  }
+  setTimeout(showNextLine, 600);
+}
+
+// ===== TIMELINE =====
+function buildTimeline() {
+  var milestones = [
+    { date: '7 de Abril, 2024', title: 'El día que dijiste SÍ 🩵', desc: 'Ese día mi vida cambió para siempre. Me diste la oportunidad de ser parte de tu mundo.' },
+    { date: 'Cada día juntos', title: 'Construyendo recuerdos ∞', desc: 'Cada momento contigo ha sido un regalo, incluso los difíciles me enseñaron a amarte mejor.' },
+    { date: 'Hoy', title: 'Te pido perdón 💌', desc: 'Hoy abro mi corazón completamente y te pido que me dejes demostrarte que puedo cambiar.' },
+    { date: 'Mañana y siempre', title: 'Mi promesa para ti 🩵∞', desc: 'Quiero ser tu paz, no tu preocupación. Tu refugio, no tu tormenta.' },
+  ];
+
+  var container = document.getElementById('timeline');
+  var html = '<div class="timeline-line"></div>';
+
+  milestones.forEach(function(m, i) {
+    html += '<div class="timeline-item" style="animation-delay:' + (i * 0.3) + 's">' +
+      '<div class="timeline-dot"></div>' +
+      '<div class="timeline-card">' +
+      '<div class="timeline-date">' + m.date + '</div>' +
+      '<div class="timeline-title">' + m.title + '</div>' +
+      '<div class="timeline-desc">' + m.desc + '</div>' +
+      '</div></div>';
+  });
+  container.innerHTML = html;
+}
+
+// ===== CHEMISTRY =====
+function buildChemistry() {
+  var formulas = [
+    { formula: 'Yo + Tú → Nosotros', explanation: 'Como en bioanálisis sabes que hay reacciones irreversibles... así es lo que siento por ti. No hay reactivo que pueda separarnos. 🩵', icon: '⚗️' },
+    { formula: 'Celos → Catalizador tóxico', explanation: 'Los celos fueron como un reactivo que contaminó nuestra muestra perfecta. Prometo purificar mis acciones y darte resultados limpios. 🔬', icon: '🧪' },
+    { formula: 'Amor = Constante ∞', explanation: 'En toda ecuación hay variables, pero mi amor por ti es la constante que nunca cambia. Como el pH neutro: estable y en equilibrio. 💎', icon: '📊' },
+    { formula: 'Perdón + Confianza = Cura', explanation: 'Tú que analizas muestras para encontrar diagnósticos... analiza mi corazón y verás que el resultado es: te amo infinitamente. 🩵∞', icon: '🔬' },
+  ];
+
+  var container = document.getElementById('chemistry-container');
+
+  formulas.forEach(function(f, i) {
+    var card = document.createElement('div');
+    card.className = 'formula-card';
+    card.innerHTML =
+      '<div class="formula-header">' +
+        '<span class="formula-icon">' + f.icon + '</span>' +
+        '<span class="formula-text">' + f.formula + '</span>' +
+      '</div>' +
+      '<div class="formula-explanation">' + f.explanation + '</div>' +
+      '<div class="formula-hint">Toca para revelar →</div>';
+
+    card.addEventListener('click', function() {
+      this.classList.toggle('revealed');
+      var hint = this.querySelector('.formula-hint');
+      if (this.classList.contains('revealed')) {
+        hint.style.display = 'none';
+      } else {
+        hint.style.display = 'block';
+      }
+    });
+    container.appendChild(card);
+  });
+}
+
+// ===== CANDIES =====
+function buildCandies() {
+  var candies = [
+    { emoji: '🍬', promise: 'Prometo confiar en ti como tú mereces', colorClass: 'candy-1' },
+    { emoji: '🍭', promise: 'Nunca más dejaré que los celos nos separen', colorClass: 'candy-2' },
+    { emoji: '🍫', promise: 'Seré tu paz y tu refugio seguro', colorClass: 'candy-3' },
+    { emoji: '🧁', promise: 'Te haré sentir la mujer más amada del mundo', colorClass: 'candy-4' },
+    { emoji: '🍩', promise: 'Comunicaré lo que siento en vez de celar', colorClass: 'candy-5' },
+    { emoji: '🍪', promise: 'Trabajaré cada día en ser mejor para ti', colorClass: 'candy-6' },
+    { emoji: '🍡', promise: 'Tu libertad es sagrada, la respetaré siempre', colorClass: 'candy-7' },
+    { emoji: '🎂', promise: 'Quiero envejecer contigo, mi chiquita 🩵∞', colorClass: 'candy-8' },
+  ];
+
+  var grid = document.getElementById('candies-grid');
+
+  candies.forEach(function(c, i) {
+    var wrapper = document.createElement('div');
+    wrapper.className = 'candy-wrapper';
+    wrapper.innerHTML =
+      '<div class="candy-front ' + c.colorClass + '">' +
+        '<span class="candy-emoji" style="animation-delay:' + (i * 0.15) + 's">' + c.emoji + '</span>' +
+        '<span class="candy-label">Toca para abrir</span>' +
+      '</div>';
+
+    var isOpen = false;
+    wrapper.addEventListener('click', function() {
+      isOpen = !isOpen;
+      if (isOpen) {
+        this.innerHTML = '<div class="candy-back"><p class="candy-promise">' + c.promise + '</p></div>';
+      } else {
+        this.innerHTML =
+          '<div class="candy-front ' + c.colorClass + '">' +
+            '<span class="candy-emoji">' + c.emoji + '</span>' +
+            '<span class="candy-label">Toca para abrir</span>' +
+          '</div>';
+      }
+    });
+    grid.appendChild(wrapper);
+  });
+}
+
+// ===== HEART CLICKS =====
+var heartClicks = 0;
+
+function heartClick(e) {
+  heartClicks++;
+  document.getElementById('heart-counter').textContent = heartClicks + ' TE AMOS 🩵';
+
+  var messages = [
+    { min: 50, msg: '¡Nuestro amor es INFINITO! 🩵∞ ¡PARA SIEMPRE!' },
+    { min: 30, msg: '¡Tanto como las estrellas del cielo! 🌟' },
+    { min: 20, msg: '¡Mi amor crece y crece por ti! 🩵🩵🩵' },
+    { min: 10, msg: '¡Así de grande es mi amor! 💎✨' },
+    { min: 5, msg: '¡Cada toque es un TE AMO! 🩵' },
+    { min: 0, msg: '¡Toca el corazón y mira cuánto te amo!' },
+  ];
+  for (var i = 0; i < messages.length; i++) {
+    if (heartClicks >= messages[i].min) {
+      document.getElementById('heart-message').textContent = messages[i].msg;
+      break;
+    }
+  }
+
+  // Burst effect
+  var button = document.getElementById('heart-button');
+  var rect = button.getBoundingClientRect();
+  var emojis = ['🩵', '∞', '✨', '💎', '🩵', '∞'];
+  var directions = [
+    { x: -50, y: -60 }, { x: 50, y: -60 },
+    { x: -70, y: -20 }, { x: 70, y: -20 },
+    { x: -40, y: 40 }, { x: 40, y: 40 },
+  ];
+
+  for (var j = 0; j < emojis.length; j++) {
+    (function(idx) {
+      var span = document.createElement('span');
+      span.className = 'burst-emoji';
+      span.textContent = emojis[idx];
+      span.style.left = (rect.left + rect.width / 2) + 'px';
+      span.style.top = (rect.top + rect.height / 2 + window.scrollY) + 'px';
+      span.style.position = 'absolute';
+      span.style.zIndex = '999';
+      span.style.animationDuration = '0.7s';
+
+      var tx = directions[idx].x + (Math.random() * 30 - 15);
+      var ty = directions[idx].y + (Math.random() * 20 - 10);
+
+      span.animate([
+        { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+        { transform: 'translate(' + tx + 'px, ' + ty + 'px) scale(0.3)', opacity: 0 }
+      ], { duration: 700, easing: 'ease-out' });
+
+      document.getElementById('letter-screen').appendChild(span);
+      setTimeout(function() { span.remove(); }, 700);
+    })(j);
+  }
+
+  // Heartbeat pulse
+  button.style.transform = 'scale(1.3)';
+  setTimeout(function() { button.style.transform = 'scale(1)'; }, 150);
+}
+</script>
+</body>
+</html>
